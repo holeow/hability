@@ -1,0 +1,1 @@
+The user ID can be found in [[Habitica]]'s settings, it is a string containing hexadecimal numbers and minus signs as separators. It is different from username, user nick, and [[API Token]].

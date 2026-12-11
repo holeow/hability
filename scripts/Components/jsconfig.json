@@ -1,1 +1,1 @@
-{"include": ["../componentSystem.js"]}
+{"include": ["../componentSystem.js","../HabilityStore.js"]}

@@ -24,6 +24,8 @@ class HabilityData{
         this.currencyRuby = rb ==null || rb == undefined ? 0 : Number(rb);
         let slv = localStorageManager.loadData("currencySilver");
         this.currencySilver = slv ==null || slv == undefined ? 0 : Number(slv);
+        let wd = localStorageManager.loadData("currencyWood");
+        this.currencyWood = wd == null || wd == undefined ? 0 : Number(wd);
 
 
 

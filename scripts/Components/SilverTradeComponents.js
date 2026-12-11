@@ -45,6 +45,8 @@ class SilverTradeComponent extends Component {
        this.statusSpan = new SpanComponent("silverTradeStatus","silverTradeStatus","");
        this.statusSpan.addComponent(new SpanComponent("silverTradeStatusCurrentStatus","","").setText("Waiting for input..."));
        cpn.addComponent(this.statusSpan);
+       cpn.addComponent(new BrComponent());
+       cpn.addComponent(new ButtonComponent("debugsilverbutton","debugsilverbutton",()=> habilityData.addSilver(100),"debug 100 silver"));
     }
 
 /**

@@ -1,0 +1,1 @@
+The API Token is able to be found on [[Habitica]]'s settings, a few lines under the [[User ID]].

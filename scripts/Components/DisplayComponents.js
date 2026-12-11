@@ -7,6 +7,8 @@ class HeaderComponent extends Component{
         this.currencyRubyIcon = null;
         this.currencySilverSpan = null;
         this.currencySilverIcon = null;
+        this.currencyWoodIcon = null;
+        this.currencyWoodSpan = null;
         this.headerRubyDiv = null;
         this.headerIcon = null;
         this.headerIcon = null;
@@ -24,8 +26,11 @@ class HeaderComponent extends Component{
         this.currencyRubySpan = new SpanComponent("headerRubyText","rubyText","1450")
         this.currencySilverIcon = new PictureComponent("headerSilverIcon","rubyIcon",pstore.currencySilver.name)
         this.currencySilverSpan = new SpanComponent("headerSilverText","rubyText","1450");
+        this.currencyWoodIcon = new PictureComponent("headerWoodIcon","rubyIcon",pstore.currencyWood.name)
+        this.currencyWoodSpan = new SpanComponent("headerWoodText","rubyText","1450");
         habilityData.currencyRubySpan = this.currencyRubySpan;
         habilityData.currencySilverSpan = this.currencySilverSpan;
+        habilityData.currencyWoodSpan = this.currencyWoodSpan;
         this.headerRubyDiv = new DivComponent("headerRubyDiv","rubyDiv","")
         this.headerIcon = new PictureComponent("headerIcon","icon",pstore.iconGriffin.name)
 
@@ -33,6 +38,8 @@ class HeaderComponent extends Component{
         this.headerRubyDiv.addComponent(this.currencyRubySpan);
         this.headerRubyDiv.addComponent(this.currencySilverIcon);
         this.headerRubyDiv.addComponent(this.currencySilverSpan);
+        this.headerRubyDiv.addComponent(this.currencyWoodIcon);
+        this.headerRubyDiv.addComponent(this.currencyWoodSpan);
         
         this.addComponent(this.headerIcon);
         this.addComponent(this.headerRubyDiv);

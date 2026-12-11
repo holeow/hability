@@ -46,6 +46,7 @@ class QuestHandler {
         q.generate();
         this.private_storedCurrentQuest = q;
         this.saveCurrentQuestToStorage();
+        sideQuestStore.setupQuest(q.length);
     }
 
     startCurrentQuest(){

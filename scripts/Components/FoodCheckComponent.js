@@ -2,11 +2,11 @@ class MealInputComponent extends Component {
     constructor(id, cssclass) {
         super(id, "div", cssclass, "");
         
-        this.caloriesField = new FieldComponent("calories", "inputField", "Calories");
+        this.caloriesField = new FieldComponent("calories", "inputField", "kcal");
         this.carbsField = new FieldComponent("carbs", "inputField", "Carbs");
         this.fatsField = new FieldComponent("fats", "inputField", "Fats");
-        this.proteinsField = new FieldComponent("proteins", "inputField", "Proteins");
-        this.vegetablesField = new FieldComponent("vegetables", "inputField", "Vegetables");
+        this.proteinsField = new FieldComponent("proteins", "inputField", "Prots");
+        this.vegetablesField = new FieldComponent("vegetables", "inputField", "Veggies");
         this.caloriesField.numericMode = true;
         this.carbsField.numericMode = true;
         this.fatsField.numericMode = true;
@@ -14,19 +14,28 @@ class MealInputComponent extends Component {
         this.vegetablesField.numericMode = true;
         
         this.submitButton = new ButtonComponent("submitButton", "submitButton", this.handleSubmit.bind(this), "Submit");
-
-        this.addComponent(new SpanComponent("kl","inputLabel","").setText("Kcal:"));
+        let kl =new SpanComponent("kl","macrolabel","");
+        kl.addComponent(new EmojiComponent("kle","",pstore.kcal.name))
+        let cbl =new SpanComponent("cbl","macrolabel","");
+        cbl.addComponent(new EmojiComponent("cble","",pstore.carbs.name))
+        let fl =new SpanComponent("fl","macrolabel","");
+        fl.addComponent(new EmojiComponent("fle","",pstore.fats.name))
+        let pl =new SpanComponent("pl","macrolabel","");
+        pl.addComponent(new EmojiComponent("ple","",pstore.prots.name))
+        let vgl =new SpanComponent("vgl","macrolabel","");
+        vgl.addComponent(new EmojiComponent("vgle","",pstore.veggies.name))
+        this.addComponent(kl);
         this.addComponent(this.caloriesField);
-                this.addComponent(new SpanComponent("cbl","inputLabel","").setText("Carbs:"));
+                this.addComponent(cbl);
 
         this.addComponent(this.carbsField);
-                this.addComponent(new SpanComponent("fl","inputLabel","").setText("Fats:"));
+                this.addComponent(fl);
 
         this.addComponent(this.fatsField);
-                this.addComponent(new SpanComponent("pl","inputLabel","").setText("Proteins:"));
+                this.addComponent(pl);
 
         this.addComponent(this.proteinsField);
-                this.addComponent(new SpanComponent("vgl","inputLabel","").setText("Veggies/Fruits:"));
+                this.addComponent(vgl);
 
         this.addComponent(this.vegetablesField);
 
@@ -58,15 +67,15 @@ class FoodCheckGoalSetupComponent extends Component {
     constructor(id, cssclass) {
         super(id, "div", cssclass, "");
 
-        this.minCaloriesField = new FieldComponent("minCalories", "inputField", "Min Calories");
-        this.maxCaloriesField = new FieldComponent("maxCalories", "inputField", "Max Calories");
-        this.minCarbsField = new FieldComponent("minCarbs", "inputField", "Min Carbs");
-        this.maxCarbsField = new FieldComponent("maxCarbs", "inputField", "Max Carbs");
-        this.minFatsField = new FieldComponent("minFats", "inputField", "Min Fats");
-        this.maxFatsField = new FieldComponent("maxFats", "inputField", "Max Fats");
-        this.minProteinsField = new FieldComponent("minProteins", "inputField", "Min Proteins");
-        this.maxProteinsField = new FieldComponent("maxProteins", "inputField", "Max Proteins");
-        this.minVegetablesField = new FieldComponent("minVegetables", "inputField", "Min Vegetables");
+        this.minCaloriesField = new FieldComponent("minCalories", "inputField", "Min");
+        this.maxCaloriesField = new FieldComponent("maxCalories", "inputField", "Max");
+        this.minCarbsField = new FieldComponent("minCarbs", "inputField", "Min");
+        this.maxCarbsField = new FieldComponent("maxCarbs", "inputField", "Max");
+        this.minFatsField = new FieldComponent("minFats", "inputField", "Min");
+        this.maxFatsField = new FieldComponent("maxFats", "inputField", "Max");
+        this.minProteinsField = new FieldComponent("minProteins", "inputField", "Min");
+        this.maxProteinsField = new FieldComponent("maxProteins", "inputField", "Max");
+        this.minVegetablesField = new FieldComponent("minVegetables", "inputField", "Min");
 
         this.minCaloriesField.numericMode = true;
         this.maxCaloriesField.numericMode = true;
@@ -79,14 +88,30 @@ class FoodCheckGoalSetupComponent extends Component {
         this.minVegetablesField.numericMode = true;
         this.submitButton = new ButtonComponent("submitButton", "submitButton", this.handleSubmit.bind(this), "Set Goals");
 
+        let kl =new SpanComponent("kl","macrolabel","");
+        kl.addComponent(new EmojiComponent("kle","",pstore.kcal.name))
+        let cbl =new SpanComponent("cbl","macrolabel","");
+        cbl.addComponent(new EmojiComponent("cble","",pstore.carbs.name))
+        let fl =new SpanComponent("fl","macrolabel","");
+        fl.addComponent(new EmojiComponent("fle","",pstore.fats.name))
+        let pl =new SpanComponent("pl","macrolabel","");
+        pl.addComponent(new EmojiComponent("ple","",pstore.prots.name))
+        let vgl =new SpanComponent("vgl","macrolabel","");
+        vgl.addComponent(new EmojiComponent("vgle","",pstore.veggies.name))
+
+        this.addComponent(kl);
         this.addComponent(this.minCaloriesField);
         this.addComponent(this.maxCaloriesField);
+        this.addComponent(cbl)
         this.addComponent(this.minCarbsField);
         this.addComponent(this.maxCarbsField);
+        this.addComponent(fl)
         this.addComponent(this.minFatsField);
         this.addComponent(this.maxFatsField);
+        this.addComponent(pl)
         this.addComponent(this.minProteinsField);
         this.addComponent(this.maxProteinsField);
+        this.addComponent(vgl)
         this.addComponent(this.minVegetablesField);
         this.addComponent(this.submitButton);
 
@@ -139,17 +164,18 @@ class FoodCheckStatusComponent extends Component {
         super(id, "div", cssclass, "");
 
         this.categories = [
-            { name: "Calories", minField: "minCalories", maxField: "maxCalories", currentField: "totalCalories" },
-            { name: "Carbs", minField: "minCarbs", maxField: "maxCarbs", currentField: "totalCarbs" },
-            { name: "Fats", minField: "minFats", maxField: "maxFats", currentField: "totalFats" },
-            { name: "Proteins", minField: "minProteins", maxField: "maxProteins", currentField: "totalProteins" },
-            { name: "Vegetables", minField: "minFruitsAndVegetables", maxField: null, currentField: "totalVegetables" }
+            { name: "Calories", minField: "minCalories", maxField: "maxCalories", currentField: "totalCalories",emoji:pstore.kcal.name },
+            { name: "Carbs", minField: "minCarbs", maxField: "maxCarbs", currentField: "totalCarbs" ,emoji: pstore.carbs.name},
+            { name: "Fats", minField: "minFats", maxField: "maxFats", currentField: "totalFats" ,emoji: pstore.fats.name},
+            { name: "Proteins", minField: "minProteins", maxField: "maxProteins", currentField: "totalProteins",emoji:pstore.prots.name},
+            { name: "Vegetables", minField: "minFruitsAndVegetables", maxField: null, currentField: "totalVegetables", emoji:pstore.veggies.name }
         ];
 
         this.categories.forEach(category => {
             const categoryDiv = new DivComponent(`${category.name}Div`, "categoryDiv", "");
 
-            const label = new SpanComponent(`${category.name}Label`, "categoryLabel", `${category.name}:`);
+            const label = new SpanComponent(`${category.name}Label`, "macrolabel", "");
+            label.addComponent(new EmojiComponent(`${category.name}emj`,"",category.emoji));
             categoryDiv.addComponent(label);
 
             const currentSpan = new SpanComponent(`${category.name}Current`, "categoryCurrent", "0");
@@ -224,29 +250,42 @@ class MealEditComponent extends Component {
 
         this.meal = meal;
 
+
+        let kl =new SpanComponent("kl","macrolabel","");
+        kl.addComponent(new EmojiComponent("kle","",pstore.kcal.name))
+        let cbl =new SpanComponent("cbl","macrolabel","");
+        cbl.addComponent(new EmojiComponent("cble","",pstore.carbs.name))
+        let fl =new SpanComponent("fl","macrolabel","");
+        fl.addComponent(new EmojiComponent("fle","",pstore.fats.name))
+        let pl =new SpanComponent("pl","macrolabel","");
+        pl.addComponent(new EmojiComponent("ple","",pstore.prots.name))
+        let vgl =new SpanComponent("vgl","macrolabel","");
+        vgl.addComponent(new EmojiComponent("vgle","",pstore.veggies.name))
+
+
         this.caloriesField = new FieldComponent("caloriesField", "inputField", meal.calories).setValue(meal.calories);
         this.caloriesField.numericMode = true;
-        this.addComponent(new SpanComponent("calorieslabel","mealLabel","").setText("Kcal:"))
+        this.addComponent(kl)
         this.addComponent(this.caloriesField);
 
         this.carbsField = new FieldComponent("carbsField", "inputField", meal.carbs).setValue(meal.carbs);
         this.carbsField.numericMode = true;
-        this.addComponent(new SpanComponent("carbslabel","mealLabel","").setText("Carbs:"))
+        this.addComponent(cbl)
         this.addComponent(this.carbsField);
 
         this.fatsField = new FieldComponent("fatsField", "inputField", meal.fats).setValue(meal.fats);
         this.fatsField.numericMode = true;
-        this.addComponent(new SpanComponent("fatslabel","mealLabel","").setText("Fats:"))
+        this.addComponent(fl)
         this.addComponent(this.fatsField);
 
         this.proteinsField = new FieldComponent("proteinsField", "inputField",meal.proteins).setValue(meal.proteins);
         this.proteinsField.numericMode = true;
-        this.addComponent(new SpanComponent("proteinslabel","mealLabel","").setText("Proteins:"))
+        this.addComponent(pl)
         this.addComponent(this.proteinsField);
 
         this.vegetablesField = new FieldComponent("vegetablesField", "inputField", meal.vegetables).setValue(meal.vegetables);
         this.vegetablesField.numericMode = true;
-        this.addComponent(new SpanComponent("vegelabel","mealLabel","").setText("Vegetables/Fruits:"))
+        this.addComponent(vgl)
         this.addComponent(this.vegetablesField);
 
 

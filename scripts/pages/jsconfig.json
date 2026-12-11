@@ -1,1 +1,1 @@
-{"include": ["../componentSystem.js","indexhtml.js","../PictureStore.js","../HabilityData.js","../Components/FoodCheckComponent.js","../Components/QuestComponent.js","../HabilityQuests.js","../Components/SilverTradeComponents.js","../Components/DisplayComponents.js"]}
+{"include": ["../componentSystem.js","indexhtml.js","../PictureStore.js","../HabilityData.js","../Components/FoodCheckComponent.js","../Components/QuestComponent.js","../HabilityQuests.js","../Components/SilverTradeComponents.js","../Components/DisplayComponents.js","../HabilityStore.js"]}

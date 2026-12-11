@@ -9,6 +9,7 @@ class QuestComponent extends Component {
         this.infoDiv = null;
         this.questLength = null;
         this.questRubyReward = null;
+        this.sideQuest = null;
         this.createElement();
     }
     /**@type {ButtonComponent}*/startQuestButton = null;
@@ -43,8 +44,12 @@ class QuestComponent extends Component {
         d.addComponent(this.startQuestButton);
         d.addComponent(new BrComponent());
         d.addComponent(this.restartQuest);
+        
         this.questBar = new QuestBarComponent("questBar","questBar");
+        this.sideQuest = (new SideQuestComponent(sideQuestStore.getQuestWithCode(sideQuestStore.questCode)))
+        cpn.addComponent(this.sideQuest);
         cpn.addComponent(cpn.questBar);
+        
         return cpn;
     }
 
@@ -79,5 +84,86 @@ class QuestComponent extends Component {
         this.startQuestButton.clearComponents();
         this.startQuestButton.addComponent(new SpanComponent("startText","","").setText("START: "+ questHandler.questTravelPrice));
         this.startQuestButton.addComponent(new EmojiComponent("silveremoji","",pstore.currencySilver.name))
+        this.sideQuest.regen(sideQuestStore.getQuestWithCode(sideQuestStore.questCode));
+    }
+}
+
+class SideQuestComponent extends Component{
+    /**
+     * 
+     * @param {SideQuest} sideQuest 
+     */
+    constructor(sideQuest){
+        super("sidequestcomponent","div","sideQuest","",false);
+        
+        /**@type {SideQuest} */
+        this.sideQuest = sideQuest;
+        this.sideQuestName = null;
+        this.sideQuestIcon = null;
+        this.descriptionSpan = null;
+        this.starsDiv = null;
+        this.oneStar = null;
+        this.twoStar = null;
+        this.threeStar = null;
+        this.fourStar = null;
+        this.unapplicableStar = null;
+
+
+
+
+
+        this.createElement();
+    }
+    createElement(){
+        super.createElement();
+        this.sideQuestName = new SpanComponent("sidequestname","sidequestname","").setText("Side Quest: "+this.sideQuest.questName);
+        this.addComponent(this.sideQuestName);
+        this.sideQuestIcon = new PictureComponent("sidequesticon","sidequesticon",pstore.questionmark.name);
+        this.addComponent(this.sideQuestIcon);
+        this.descriptionSpan = new SpanComponent("sidequestdescription","sidequestdescription","").setText(this.sideQuest.questDescription);
+        this.addComponent(this.descriptionSpan);
+        this.starsDiv = new DivComponent("sidequestrewarddiv","sidequestrewarddiv","");
+        this.addComponent(this.starsDiv);
+        this.oneStar=(new SideQuestStarComponent("oneStar",this,"★",1));
+        this.twoStar=(new SideQuestStarComponent("twoStar",this,"★★",2));
+        this.threeStar=(new SideQuestStarComponent("threeStar",this,"★★★",3));
+        this.fourStar=(new SideQuestStarComponent("fourStar",this,"★★★★",4));
+        this.unapplicableStar=(new SideQuestStarComponent("zeroStar",this,"☆",0));
+        this.starsDiv.addComponent(this.oneStar)
+        this.starsDiv.addComponent(this.twoStar)
+        this.starsDiv.addComponent(this.threeStar)
+        this.starsDiv.addComponent(this.fourStar)
+        this.starsDiv.addComponent(this.unapplicableStar)
+
+        
+    }
+    regen(sideQuest){
+        this.sideQuest = sideQuest;
+        this.sideQuestName.setText("Side Quest: "+this.sideQuest.questName)
+        this.descriptionSpan.setText(this.sideQuest.questDescription)
+    }
+
+    star(starAmount){
+        console.log(starAmount);
+        sideQuestStore.testApplying(starAmount);
+    }
+}
+
+class SideQuestStarComponent extends Component{
+    constructor(id,sideQuestComponent,starsString, starAmount){
+        super(id,"div","starsComponent","",false);
+        this.sqc = sideQuestComponent;
+        this.starsString = starsString;//★★★★
+        this.starAmount = starAmount;//1 to 4
+
+
+        this.createElement();
+    }
+
+    createElement(){
+        super.createElement();
+        this.setOnClick(()=> this.sqc.star(this.starAmount));
+        this.addComponent(new SpanComponent("starDisplay","starDisplay","").setText(this.starsString));
+
     }
 }
