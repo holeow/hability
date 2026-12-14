@@ -51,8 +51,10 @@ class QuestHandler {
 
     startCurrentQuest(){
         let q = this.currentQuest;
+        if(q.startMoment!=null) return;
         if(!habilityData.tryPaySilver(this.questTravelPrice)) return;
         this.currentQuest.startMoment = new Date();
+        habilityData.payForOneQuest();
         this.saveCurrentQuestToStorage();
     }
 
@@ -64,7 +66,9 @@ class QuestHandler {
 
     get questTravelPrice(){
         let tm = this.currentQuest.length;
-        tm = Math.ceil(tm/30000);
+        tm = Math.ceil(tm/45000);
+        tm *= habilityData.questTaxMultiplier;
+        tm= Math.ceil(tm);
         return tm;
     }
 }

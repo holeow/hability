@@ -17,6 +17,8 @@ class HabilityData{
      /**@type {SpanComponent} */ playerXPSpan = null;
      /**@type {SpanComponent} */ playerEnergySpan = null;
 
+     /**@type {number} */ numberOfQuestsOfTheDay = 0;
+     /** @type {Date} */ lastQuestDone = null;
 
 
     loadDataFromLocalStorage(){
@@ -26,6 +28,31 @@ class HabilityData{
         this.currencySilver = slv ==null || slv == undefined ? 0 : Number(slv);
         let wd = localStorageManager.loadData("currencyWood");
         this.currencyWood = wd == null || wd == undefined ? 0 : Number(wd);
+        let nq = localStorageManager.loadData("nqotd");
+        this.numberOfQuestsOfTheDay = nq == null || nq == undefined ? 0 : Number(nq);
+        let qdt = localStorageManager.loadData("nqotddt");
+        let dtnmb = qdt == null || qdt == undefined ? -1 : Number(qdt);
+        if(dtnmb <0){
+            let nd = new Date();
+            nd.setHours(0,0,0,0);
+            this.lastQuestDone = nd;
+            localStorageManager.saveData("nqotddt", nd.getTime());
+            localStorageManager.saveData("nqotd",0);
+        }
+        else{ let ldt = new Date(dtnmb);
+            ldt.setHours(0,0,0,0);
+            let ndt = new Date();
+            ndt.setHours(0,0,0,0);
+            if(ldt.getTime()< ndt.getTime()){
+                this.lastQuestDone = ndt;
+                this.numberOfQuestsOfTheDay = 0
+                localStorageManager.saveData("nqotd",0);
+                localStorageManager.saveData("nqotddt",ndt.getTime());
+            }
+            else {
+                this.lastQuestDone = ndt;
+            }
+        }
 
 
 
@@ -43,6 +70,13 @@ class HabilityData{
         if(this.playerEnergySpan)this.playerEnergySpan.setText(this.playerEnergy);
     }
 
+    payForOneQuest(){
+        this.numberOfQuestsOfTheDay ++;
+        localStorageManager.saveData("nqotd",this.numberOfQuestsOfTheDay);
+    }
+    get questTaxMultiplier(){
+        return Math.pow(1.15,this.numberOfQuestsOfTheDay);
+    }
 
 
 

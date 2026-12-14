@@ -40,6 +40,7 @@ class QuestComponent extends Component {
         this.startQuestButton = new ButtonComponent("startQuestButton","startQuestButton", () => this.startQuest(cpn),"");
         this.startQuestButton.addComponent(new SpanComponent("startText","","").setText("START: "+ questHandler.questTravelPrice));
         this.startQuestButton.addComponent(new EmojiComponent("silveremoji","",pstore.currencySilver.name))
+        this.startQuestButton.addComponent(new SpanComponent("questTaxAmount","questTaxAmount","").setText("(" + Math.ceil((habilityData.questTaxMultiplier-1)*100) + "% Tax)"));
         this.restartQuest = new ButtonComponent("newQuestButton","startQuestButton",()=> {this.reloadQuest(cpn)}, "RELOAD")
         d.addComponent(this.startQuestButton);
         d.addComponent(new BrComponent());
@@ -84,6 +85,7 @@ class QuestComponent extends Component {
         this.startQuestButton.clearComponents();
         this.startQuestButton.addComponent(new SpanComponent("startText","","").setText("START: "+ questHandler.questTravelPrice));
         this.startQuestButton.addComponent(new EmojiComponent("silveremoji","",pstore.currencySilver.name))
+        this.startQuestButton.addComponent(new SpanComponent("questTaxAmount","questTaxAmount","").setText("(" + Math.ceil((habilityData.questTaxMultiplier-1)*100) + "% Tax)"));
         this.sideQuest.regen(sideQuestStore.getQuestWithCode(sideQuestStore.questCode));
     }
 }
