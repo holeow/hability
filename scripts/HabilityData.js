@@ -75,7 +75,7 @@ class HabilityData{
         localStorageManager.saveData("nqotd",this.numberOfQuestsOfTheDay);
     }
     get questTaxMultiplier(){
-        return Math.pow(1.15,this.numberOfQuestsOfTheDay);
+        return Math.pow(1.15 -(0.0075* foodCheck.yestScore),this.numberOfQuestsOfTheDay);
     }
 
 
